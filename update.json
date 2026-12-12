@@ -1,0 +1,19 @@
+{
+  "changelog": "https://raw.githubusercontent.com/ZNNPlugins/plugin_bytehook/refs/heads/update/changelog.md",
+  "libUrl": {
+    "arm64-v8a": {
+      "plt": "https://github.com/ZNNPlugins/plugin_bytehook/releases/download/v0.1.0/libplt_bytehook-arm64-v8a.so"
+    },
+    "armeabi-v7a": {
+      "plt": "https://github.com/ZNNPlugins/plugin_bytehook/releases/download/v0.1.0/libplt_bytehook-armeabi-v7a.so"
+    },
+    "x86": {
+      "plt": "https://github.com/ZNNPlugins/plugin_bytehook/releases/download/v0.1.0/libplt_bytehook-x86.so"
+    },
+    "x86_64": {
+      "plt": "https://github.com/ZNNPlugins/plugin_bytehook/releases/download/v0.1.0/libplt_bytehook-x86_64.so"
+    }
+  },
+  "version": "v0.1.0",
+  "versionCode": 4
+}
