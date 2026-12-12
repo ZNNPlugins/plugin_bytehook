@@ -1,0 +1,6 @@
+[submodule "src/external/bytehook"]
+	path = src/external/bytehook
+	url = https://github.com/bytedance/bhook.git
+[submodule "src/external/shadowhook/src"]
+	path = src/external/shadowhook/src
+	url = https://github.com/bytedance/android-inline-hook.git

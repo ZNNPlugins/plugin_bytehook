@@ -1,0 +1,12 @@
+[
+  {
+    "path": "src/external/bytehook",
+    "url": "https://github.com/bytedance/bhook.git",
+    "commit": "a8bd254f6e53022b65136f40d10ae3763b6ef8ad"
+  },
+  {
+    "path": "src/external/shadowhook/src",
+    "url": "https://github.com/bytedance/android-inline-hook.git",
+    "commit": "5a3721710b088435369fd79a2bb8f5b32df82dcd"
+  }
+]
