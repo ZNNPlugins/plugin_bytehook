@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.22.1)
 set(BUILD_SHARED_LIBS OFF)
 
-if (NOT ZNN_LEGACY AND (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "armeabi-v7a"))
+if (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "armeabi-v7a")
     enable_language(ASM)
     set(SHADOWHOOK_SRC ${CMAKE_CURRENT_SOURCE_DIR}/shadowhook/src/shadowhook/src/main/cpp)
     if (ANDROID_ABI STREQUAL "arm64-v8a")
@@ -36,30 +36,26 @@ if (NOT ZNN_LEGACY AND (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL
         "$<$<COMPILE_LANGUAGE:C,CXX>:-fasynchronous-unwind-tables>")
 endif ()
 
-if (NOT ZNN_LEGACY AND NOT ANDROID_ABI STREQUAL "riscv64")
-    set(BYTEHOOK_SRC ${CMAKE_CURRENT_SOURCE_DIR}/bytehook/bytehook/src/main/cpp)
-    file(GLOB BYTEHOOK_SOURCES ${BYTEHOOK_SRC}/*.c)
-    add_library(bytehook STATIC ${BYTEHOOK_SOURCES})
-    target_compile_definitions(bytehook PRIVATE
-        bytesig_init=bytehook_bytesig_init
-        bytesig_protect=bytehook_bytesig_protect
-        bytesig_unprotect=bytehook_bytesig_unprotect
-    )
+set(BYTEHOOK_SRC ${CMAKE_CURRENT_SOURCE_DIR}/bytehook/bytehook/src/main/cpp)
+file(GLOB BYTEHOOK_SOURCES ${BYTEHOOK_SRC}/*.c)
+add_library(bytehook STATIC ${BYTEHOOK_SOURCES})
+target_compile_definitions(bytehook PRIVATE
+    bytesig_init=bytehook_bytesig_init
+    bytesig_protect=bytehook_bytesig_protect
+    bytesig_unprotect=bytehook_bytesig_unprotect
+)
+target_include_directories(bytehook PRIVATE
+    ${BYTEHOOK_SRC}
+    ${BYTEHOOK_SRC}/include
+    ${BYTEHOOK_SRC}/third_party/bsd
+    ${BYTEHOOK_SRC}/third_party/lss
+)
+if (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "armeabi-v7a")
     target_include_directories(bytehook PRIVATE
-        ${BYTEHOOK_SRC}
-        ${BYTEHOOK_SRC}/include
-        ${BYTEHOOK_SRC}/third_party/bsd
-        ${BYTEHOOK_SRC}/third_party/lss
-    )
-    if (ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "armeabi-v7a")
-        target_include_directories(bytehook PRIVATE
-            ${CMAKE_CURRENT_SOURCE_DIR}/shadowhook/src/shadowhook/src/main/cpp/include)
-        target_link_libraries(bytehook PRIVATE shadowhook)
-    endif ()
-    target_compile_options(bytehook PRIVATE
-        -w
-        "$<$<COMPILE_LANGUAGE:C,CXX>:-funwind-tables>"
-        "$<$<COMPILE_LANGUAGE:C,CXX>:-fasynchronous-unwind-tables>")
-
+        ${CMAKE_CURRENT_SOURCE_DIR}/shadowhook/src/shadowhook/src/main/cpp/include)
+    target_link_libraries(bytehook PRIVATE shadowhook)
 endif ()
-
+target_compile_options(bytehook PRIVATE
+    -w
+    "$<$<COMPILE_LANGUAGE:C,CXX>:-funwind-tables>"
+    "$<$<COMPILE_LANGUAGE:C,CXX>:-fasynchronous-unwind-tables>")
